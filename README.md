@@ -1,10 +1,11 @@
 # Calc_Cloud — Verificador multinube de instancias
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-3.0%2B-000000?logo=flask&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-2.0%2B-150458?logo=pandas&logoColor=white)
-![openpyxl](https://img.shields.io/badge/openpyxl-3.1%2B-1D6F42?logo=microsoftexcel&logoColor=white)
-![Requests](https://img.shields.io/badge/Requests-2.31%2B-FF5733?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![uv](https://img.shields.io/badge/uv-entorno-DE5FE9?logo=uv&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.1-000000?logo=flask&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-3.1-150458?logo=pandas&logoColor=white)
+![openpyxl](https://img.shields.io/badge/openpyxl-3.1-1D6F42?logo=microsoftexcel&logoColor=white)
+![Requests](https://img.shields.io/badge/Requests-2.34-FF5733?logo=python&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-implementado-FF9900?logo=amazonwebservices&logoColor=white)
 
 Aplicación web local que procesa un archivo Excel con enlaces a calculadoras de precios
@@ -32,19 +33,23 @@ todavía no tienen lógica de obtención ni de parseo.
 
 ## Requisitos
 
-- Python 3.10 o superior. Durante la instalación, marca la opción "Add Python to PATH".
-- Dependencias de Python (se instalan con `install.bat`): Flask, pandas, openpyxl, xlrd
-  y requests. Versiones exactas en `requirements.txt`.
+- [uv](https://docs.astral.sh/uv/). `install.bat` lo instala si falta. No hace falta
+  instalar Python a mano: uv descarga Python 3.12 (fijado en `.python-version`) y crea
+  un entorno aislado en `.venv/`, independiente del Python global del sistema.
+- Dependencias: Flask, pandas, openpyxl, xlrd y requests (pytest para desarrollo).
+  Declaradas con versión fijada en `pyproject.toml`; el árbol completo está congelado
+  en `uv.lock`.
 
 ## Instalación
 
 1. Copia la carpeta del proyecto a tu equipo.
-2. Ejecuta `install.bat` una sola vez para instalar las dependencias.
+2. Ejecuta `install.bat` una sola vez: instala uv si falta y crea el entorno con las
+   dependencias.
 
 ## Uso
 
-1. Ejecuta `run.bat`. El servidor inicia y se abre el navegador en
-   http://localhost:5000.
+1. Ejecuta `run.bat`. Sincroniza el entorno con `uv.lock`, inicia el servidor y abre
+   el navegador en http://localhost:5000.
 2. Sube el archivo Excel (arrastrar y soltar, o seleccionar).
 3. Indica los datos de las columnas:
    - Columna de enlaces: letra de la columna con las URLs de la calculadora.
@@ -55,7 +60,8 @@ todavía no tienen lógica de obtención ni de parseo.
 5. Procesa y descarga el resultado al finalizar (un Excel, o un `.zip` si elegiste
    archivos XPA).
 
-Para desarrollo, puedes iniciar el servidor con `python src/app.py`.
+Para desarrollo: `uv run python src/app.py` inicia el servidor y `uv run pytest` corre
+las pruebas.
 
 ## Estructura del proyecto
 
@@ -72,8 +78,10 @@ Calc_Cloud/
 ├── docs/                  # Documentación
 │   └── images/            # Capturas de la interfaz para el README
 ├── examples/              # Archivos de entrada para verificación manual
-├── requirements.txt       # Dependencias de Python
-├── install.bat            # Instalación de dependencias (primera vez)
+├── pyproject.toml         # Dependencias directas con versión fijada
+├── uv.lock                # Árbol de dependencias congelado
+├── .python-version        # Versión de Python del entorno (3.12)
+├── install.bat            # Instala uv y crea el entorno (primera vez)
 ├── run.bat                # Inicia el servidor y abre el navegador
 ├── README.md              # Este archivo
 └── CLAUDE.md              # Notas de trabajo para asistentes de IA

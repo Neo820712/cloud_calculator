@@ -9,3 +9,10 @@ docs/superpowers/
 
 # Datos de ejemplo
 examples/
+
+# Entorno y secretos
+.venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
