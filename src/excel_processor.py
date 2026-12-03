@@ -147,6 +147,9 @@ def process_excel_file(
         try:
             instances = fetch_estimate_instances(url)
             msg = f"  OK {len(instances)} tipo(s) encontrado(s)"
+            unsized = [k for k in instances if "." not in k]
+            if unsized:
+                msg += f" | AVISO: sem tamanho (host dedicado?): {', '.join(unsized)}"
         except Exception as exc:
             instances = {}
             msg = f"  ERRO: {exc}"

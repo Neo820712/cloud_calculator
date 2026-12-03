@@ -75,6 +75,14 @@ def fetch_estimate_instances(url: str) -> dict[str, int]:
 
 _NON_COMPUTE = re.compile(r"^ultrawarm", re.IGNORECASE)
 
+# EC2 Dedicated Hosts are estimated per host of a family, without an instance size.
+# Each host is reported as the single instance size that fills the whole host,
+# per https://aws.amazon.com/ec2/dedicated-hosts/pricing/. Families not listed
+# keep the bare family name.
+_DEDICATED_HOST_SIZE = {
+    "c8i": "c8i.96xlarge",
+}
+
 def _clean_instance_name(inst: str) -> str:
     """Remove vendor prefixes (db., cache.) and the .search suffix from instance names."""
     for prefix in ("db.", "cache."):
@@ -154,6 +162,8 @@ def _parse_service(svc: dict, acc: dict[str, int]) -> None:
                 count = int(cnt)
                 if count > 0:
                     key = _clean_instance_name(inst.lower())
+                    if _deep(comps, "tenancy", "value") == "host":
+                        key = _DEDICATED_HOST_SIZE.get(key, key)
                     acc[key] = acc.get(key, 0) + count
                 return
             except (ValueError, TypeError):
